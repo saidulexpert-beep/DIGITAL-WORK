@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGITAL WORK</title>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8f9fa; 
+            color: #212529;
+        }
+        .card-bg { 
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-bg:hover {
+            border-color: #0d6efd;
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.1);
+        }
+        .text-accent-gradient {
+            background: linear-gradient(to right, #0d6efd, #0b5ed7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn, .btn-gradient, .btn-outline-accent { 
+            transition: all 0.2s ease-in-out; 
+            transform: scale(1); 
+            border: none;
+            cursor: pointer;
+        }
+        .btn:active, .btn-gradient:active, .btn-outline-accent:active { transform: scale(0.96); }
+        .btn-gradient { 
+            background-image: linear-gradient(to right, #0d6efd, #0b5ed7);
+            color: #ffffff; 
+            font-weight: bold; 
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        }
+        .btn-gradient:hover { 
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+            background-image: linear-gradient(to right, #0b5ed7, #0d6efd);
+        }
+        .btn-outline-accent { 
+            background-color: transparent;
+            border: 1px solid #0d6efd; 
+            color: #0d6efd; 
+        }
+        .btn-outline-accent:hover { 
+            background-color: #0d6efd; 
+            color: #ffffff; 
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        }
+        .btn-gradient:disabled, .btn-disabled { 
+            background-image: none;
+            background-color: #e9ecef; 
+            color: #6c757d; 
+            cursor: not-allowed; 
+            box-shadow: none;
+        }
+        .input-field { 
+            background-color: #f1f3f5; 
+            border: 1px solid #ced4da; 
+            transition: all 0.2s ease;
+            color: #212529;
+        }
+        .input-field:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+            outline: none;
+        }
+        .main-page { display: none; }
+        .main-page.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+        .sub-page { display: none; }
+        .sub-page.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        
+        .bottom-nav {
+             border-top: 1px solid #e9ecef;
+             background-color: rgba(255, 255, 255, 0.85);
+             backdrop-filter: blur(10px);
+             -webkit-backdrop-filter: blur(10px);
+             position: fixed;
+             bottom: 0;
+             left: 0;
+             right: 0;
+             max-width: 672px;
+             margin: 0 auto;
+             display: flex;
+             justify-content: space-around;
+             align-items: center;
+             padding: 12px 16px;
+             z-index: 50;
+        }
+        .nav-link-premium { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #6c757d; font-size: 0.75rem; font-weight: 500; padding: 8px; border-radius: 12px; transition: all 0.2s ease; position: relative; }
+        .nav-link-premium:hover { color: #212529; }
+        .nav-link-premium.active { color: #0d6efd; }
+        .nav-link-premium:active { transform: scale(0.95); }
+        .nav-link-premium .icon { width: 24px; height: 24px; }
+        .center-home-link { position: relative; transform: translateY(-20px) scale(1.1); background: linear-gradient(to right, #0d6efd, #0b5ed7); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(13, 110, 253, 0.4); transition: all 0.3s ease; color: #ffffff; }
+        .center-home-link:hover { transform: translateY(-20px) scale(1.15); box-shadow: 0 6px 30px rgba(13, 110, 253, 0.6); }
+        .center-home-link .icon { width: 32px; height: 32px; color: #fff; }
+        
+        .header { 
+            border-bottom: 1px solid #e9ecef; 
+            background-color: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* --- START: Task Styles --- */
+.app-task-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+.app-task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.app-task-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.app-task-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: contain;
+    background-color: #f1f3f5;
+}
+.app-task-title {
+    font-weight: 600;
+    font-size: 16px;
+    color: #212121;
+}
+.app-task-reward {
+    font-size: 13px;
+    font-weight: 500;
+    color: #0d6efd; 
+}
+.app-task-details-content {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e9ecef;
+    font-size: 14px;
+    color: #6c757d;
+}
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.status-pending { background-color: rgba(255, 193, 7, 0.15); color: #ffc107; }
+.status-approved { background-color: rgba(40, 167, 69, 0.15); color: #28a745; }
+.status-rejected { background-color: rgba(220, 53, 69, 0.15); color: #dc3545; }
+/* --- END: Task Styles --- */
+        /* Banner Styles */
+        .banner-wrapper { position: relative; width: 100%; padding-top: 56.25%; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+        .banner-inner { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1); }
+        .slide { min-width: 100%; position: relative; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .dots { position: absolute; bottom: 12px; width: 100%; text-align: center; z-index: 10; }
+        .dot { display: inline-block; height: 8px; width: 8px; margin: 0 4px; background: #adb5bd; border-radius: 50%; cursor: pointer; transition: background 0.3s; }
+        .dot.active { background: #0d6efd; }
+        
+        /* Loader Styles */
+        #loader .container { --uib-size: 45px; --uib-color: #0d6efd; --uib-speed: 1.75s; --uib-bg-opacity: .1; height: 31.25px; width: 50px; }
+        #loader .car { stroke: var(--uib-color); stroke-dasharray: 100; stroke-dashoffset: 0; stroke-linecap: round; stroke-linejoin: round; animation: travel var(--uib-speed) ease-in-out infinite, fade var(--uib-speed) ease-out infinite; }
+        #loader .track { stroke-linecap: round; stroke-linejoin: round; stroke: var(--uib-color); opacity: var(--uib-bg-opacity); }
+        @keyframes travel { 0% { stroke-dashoffset: 100; } 75% { stroke-dashoffset: 0; } }
+        @keyframes fade { 0% { opacity: 0; } 20%, 55% { opacity: 1; } 100% { opacity: 0; } }
+    </style>
+</head>
+<body class="max-w-md mx-auto">
+
+    <div id="loader" class="hidden fixed inset-0 bg-white bg-opacity-75 flex items-center justify-center z-50">
+        <svg class="container" x="0px" y="0px" viewBox="0 0 50 31.25" height="31.25" width="50" preserveAspectRatio='xMidYMid meet'>
+          <path class="track" stroke-width="4" fill="none" pathlength="100" d="M0.625 21.5 h10.25 l3.75 -5.875 l7.375 15 l9.75 -30 l7.375 20.875 v0 h10.25"/>
+          <path class="car" stroke-width="4" fill="none" pathlength="100" d="M0.625 21.5 h10.25 l3.75 -5.875 l7.375 15 l9.75 -30 l7.375 20.875 v0 h10.25"/>
+        </svg>
+    </div>
+
+    <div id="auth-section" class="min-h-screen p-4 flex-col justify-center items-center main-page">
+        <div class="w-full max-w-sm card-bg p-8 rounded-2xl">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-extrabold text-accent-gradient mt-4">DIGITAL WORK</h1>
+                <p id="auth-message" class="text-gray-500 mt-1">Welcome! Please log in or sign up.</p>
+            </div>
+            <div id="auth-container">
+                <div id="login-view">
+                    <input id="login-mobile" type="tel" placeholder="Mobile Number " class="w-full p-3 rounded-lg input-field mb-4">
+                    <input id="login-password" type="password" placeholder="Password" class="w-full p-3 rounded-lg input-field mb-4">
+                    <div class="flex justify-between items-center mb-4 text-sm">
+                        <label class="flex items-center space-x-2 text-gray-600 cursor-pointer">
+                            <input type="checkbox" id="remember-me" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" id="forgot-password" class="font-semibold text-[#0d6efd]">Forgot password?</a>
+                    </div>
+                    <button id="login-btn" class="w-full p-3 rounded-lg btn-gradient mb-4">LOGIN</button>
+                    <div class="text-center">
+                        <button id="show-signup" class="w-full p-3 rounded-lg btn-outline-accent">Create a new account</button>
+                    </div>
+                </div>
+                <div id="signup-view" class="hidden">
+                    <input id="signup-name" type="text" placeholder="Enter Your Name" class="w-full p-3 rounded-lg input-field mb-4">
+                    <input id="signup-email" type="email" placeholder="Enter Email Address" class="w-full p-3 rounded-lg input-field mb-4">
+                    <input id="signup-mobile" type="tel" placeholder="Enter Mobile Number" class="w-full p-3 rounded-lg input-field mb-4">
+                    <input id="signup-password" type="password" placeholder="Enter Password" class="w-full p-3 rounded-lg input-field mb-4">
+                    <input id="signup-confirm-password" type="password" placeholder="Confirm Password" class="w-full p-3 rounded-lg input-field mb-4">
+                    <input id="signup-referral" type="text" placeholder="Enter Referral Code" class="w-full p-3 rounded-lg input-field mb-4">
+                    <button id="signup-btn" class="w-full p-3 rounded-lg btn-gradient mb-4">Sign Up</button>
+                    <p class="text-center text-gray-500">Already have an account? <a href="#" id="show-login" class="font-semibold text-[#0d6efd]">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="app-container" class="min-h-screen flex-col main-page">
+        <header class="header flex items-center justify-between p-4 sticky top-0 z-10">
+            <div class="flex items-center space-x-2">
+                <h1 class="text-xl font-bold text-accent-gradient">DIGITAL WORK</h1>
+                <button id="header-withdraw-btn" class="btn-gradient px-3 py-1 rounded-full text-sm font-bold">উইথড্র করুন</button>
+            </div>
+            <div id="header-balance-display" class="font-bold text-[#0d6efd]">৳0.00</div>
+        </header>
+
+        <main class="flex-grow pb-20">
+            <div id="home-page" class="p-4 space-y-6 sub-page">
+                <div class="banner-wrapper">
+                    <div class="banner-inner" id="slides">
+                        <div class="slide active"><a href="https://t.me/EXPERTearn_team" target="_blank"><img src="https://i.postimg.cc/zBp8rCX9/Yellow-Orange-Modern-Marketing-Courses-You-Tube-Thumbnail-20250910-185659-0000.png" alt="Slide 1"></a><div class="caption">কম দামে MAIL কিনুন</div></div>
+                        <div class="slide"><a href="https://me/EXPERTearn_team" target="_blank"><img src="https://i.postimg.cc/W1syFD8p/Grey-Blue-Illustration-Refer-a-Friend-Instagram-Post-1080-x-720-px-20250917-223749-0000.png" alt="Slide 2"></a><div class="caption">বেশি বেশি রেফার করুন</div></div>
+                        <div class="slide"><a href="https://t.me/EXPERTearn_team" target="_blank"><img src="https://i.postimg.cc/52HsFwvV/Black-and-Orange-Money-You-Tube-Thumbnail-20250917-224706-0000.png" alt="Slide 3"></a><div class="caption">TASKS থেকে ইনকাম করুন</div></div>
+                    </div>
+                    <div class="dots" id="dots"></div>
+                </div>
+                <div class="card-bg p-5 rounded-xl">
+                    <p class="text-gray-500 text-sm mb-1">Your Balance</p>
+                    <div class="flex items-center justify-between">
+                        <p id="balance-display" class="text-4xl font-bold">৳0.00</p>
+                        <button id="home-deposit-btn" class="btn-gradient px-6 py-2 rounded-lg">Deposit</button>
+                    </div>
+                </div>
+                <section>
+                    <h2 class="text-lg font-semibold px-2 mb-3">Menu</h2>
+                    <div class="space-y-3">
+<div class="card-bg p-4 rounded-lg flex items-center justify-between">
+    <div class="flex items-center space-x-4">
+        <img src="https://i.postimg.cc/nzfKWrpf/channels4-profile.jpg" alt="YouTube Logo" class="w-8 h-8">
+        <div>
+            <h3 class="font-semibold">Tutorial</h3>
+            <p class="text-xs text-gray-500">কিভাবে কাজ করবেন দেখুন</p>
+        </div>
+    </div>
+    <a href="https://youtube.com/@digitalwork200k?si=o7hpeSc3T6UFMqcN" target="_blank" class="bg-red-600 text-white font-bold px-4 py-2 rounded-lg text-sm btn">CILK NOW</a>
+</div>
+<div class="card-bg p-4 rounded-lg flex items-center justify-between">
+    <div class="flex items-center space-x-4">
+        <img src="https://i.postimg.cc/P5ZPR4xZ/images.png" alt="Telegram Icon" class="w-8 h-8">
+        <div>
+            <h3 class="font-semibold">Join Telegram</h3>
+            <p class="text-xs text-gray-500">Join and get updates</p>
+        </div>
+    </div>
+    <a href="https://t.me/digitalworkjob" target="_blank" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-sm btn">CILK NOW</a>
+</div>
+<div class="card-bg p-4 rounded-lg flex items-center justify-between">
+    <div class="flex items-center space-x-4">
+        <img src="https://i.postimg.cc/JzmGSXBX/images.jpg" alt="Support Icon" class="w-8 h-8">
+        <div>
+            <h3 class="font-semibold">Support Team</h3>
+            <p class="text-xs text-gray-500">Ready to help you</p>
+        </div>
+    </div>
+    <a href="https://wa.me/8801799085951" target="_blank" class="bg-green-600 text-white font-bold px-4 py-2 rounded-lg text-sm btn">CILK NOW</a>
+</div>                       
+                    </div>
+                </section>
+            </div>
+            
+            <div id="pay-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center">Pay Center</h2>
+                <div class="card-bg p-5 rounded-xl space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="wallet" class="w-6 h-6 text-[#0d6efd]"></i><span>Make a Deposit</span></h3>
+                            <button id="deposit-details-btn" class="btn-outline-accent px-3 py-1 rounded-lg text-sm">বিস্তারিত</button>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-700 mb-4 text-center p-3 rounded-lg border border-dashed border-blue-500/50 bg-blue-500/10">নিচের নাম্বারে <span class="text-blue-600 animate-pulse">সেন্ডমানি</span> করুন</p>
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <div class="bg-gray-100 p-3 rounded-lg text-center"><img src="https://i.postimg.cc/Jh9s6jWw/20250922-113350.png" alt="Nagad" class="w-10 h-10 rounded-full mx-auto mb-2"><p class="font-bold text-md">নগদ</p><p class="text-gray-600 font-mono tracking-wider text-sm my-1">01799085951</p><button onclick="copyToClipboard('01799085951', this)" class="w-full text-xs p-1 mt-1 bg-gray-200 rounded hover:bg-gray-300 transition-colors flex items-center justify-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i><span>Copy</span></button></div>
+                            <div class="bg-gray-100 p-3 rounded-lg text-center"><img src="https://i.postimg.cc/tCwGVkdH/20250922-113514.png" alt="bKash" class="w-10 h-10 rounded-full mx-auto mb-2"><p class="font-bold text-md">বিকাশ</p><p class="text-gray-600 font-mono tracking-wider text-sm my-1">01786057363</p><button onclick="copyToClipboard('01786057363', this)" class="w-full text-xs p-1 mt-1 bg-gray-200 rounded hover:bg-gray-300 transition-colors flex items-center justify-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i><span>Copy</span></button></div>
+                            <div class="bg-gray-100 p-3 rounded-lg text-center"><img src="https://i.postimg.cc/L6LFLfxY/20250922-113752.png" alt="Binance Pay" class="w-10 h-10 rounded-full mx-auto mb-2"><p class="font-bold text-md">Binance Pay</p><p class="text-gray-600 font-mono tracking-wider text-sm my-1">1085460262</p><button onclick="copyToClipboard('978459413', this)" class="w-full text-xs p-1 mt-1 bg-gray-200 rounded hover:bg-gray-300 transition-colors flex items-center justify-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i><span>Copy ID</span></button></div>
+                            <div class="bg-gray-100 p-3 rounded-lg text-center"><img src="https://i.postimg.cc/Jh9s6jWw/20250922-113350.png" alt="Nagad" class="w-10 h-10 rounded-full mx-auto mb-2"><p class="font-bold text-md">নগদ</p><p class="text-gray-600 font-mono tracking-wider text-sm my-1">01799085951</p><button onclick="copyToClipboard('01799085951', this)" class="w-full text-xs p-1 mt-1 bg-gray-200 rounded hover:bg-gray-300 transition-colors flex items-center justify-center gap-1"><i data-lucide="copy" class="w-3 h-3"></i><span>Copy</span></button></div>                            
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4 text-center border-t border-gray-200 pt-4">টাকা পাঠানোর পর নিচের ফর্মটি পূরণ করুন:</p>
+                        <div class="space-y-4">
+                             <div><label for="deposit-method" class="block text-sm font-medium text-gray-600 mb-2">পেমেন্ট মাধ্যম</label><select id="deposit-method" class="w-full p-3 rounded-lg input-field"><option value="">কোন মাধ্যমে টাকা পাঠিয়েছেন?</option><option value="Nagad">নগদ</option><option value="bKash">বিকাশ</option><option value="Rocket">রকেট</option><option value="Binance">Binance</option></select></div>
+                            <div><label for="deposit-amount" class="block text-sm font-medium text-gray-600 mb-2">টাকার পরিমাণ (BDT)</label><input id="deposit-amount" type="number" placeholder="e.g., 100" class="w-full p-3 rounded-lg input-field"></div>
+                            <div><label for="sender-number" class="block text-sm font-medium text-gray-600 mb-2">আপনার পেমেন্ট নম্বর</label><input id="sender-number" type="text" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" class="w-full p-3 rounded-lg input-field"></div>
+                            <div><label for="deposit-txid" class="block text-sm font-medium text-gray-600 mb-2">Transaction ID (TrxID)</label><input id="deposit-txid" type="text" placeholder="টাকা পাঠানোর পর পাওয়া TrxID" class="w-full p-3 rounded-lg input-field"></div>
+                            <button id="deposit-btn" class="w-full p-3 rounded-lg btn-gradient">Submit Deposit</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6"><h3 class="text-lg font-semibold mb-3">Payment History</h3><div id="payment-history-list" class="space-y-3"></div></div>
+            </div>
+
+<div id="withdraw-page" class="p-4 space-y-6 sub-page">    
+    
+    <div class="card-bg p-5 rounded-xl space-y-5 hidden">
+        <div>
+            <h3 class="font-semibold text-lg flex items-center gap-2"><i data-lucide="send-to-back" class="w-6 h-6 text-[#0d6efd]"></i><span>Make a Withdrawal</span></h3>
+            <div class="text-center my-4 p-3 rounded-lg border border-dashed border-blue-500/50 bg-blue-500/10">
+                <p class="text-gray-600">Your Current Balance</p>
+                <p id="withdraw-balance-display" class="text-2xl font-bold">৳0.00</p>
+                <p class="text-xs text-gray-500 mt-2">Minimum Withdrawal: <span id="min-withdraw-display" class="font-bold">৳0.00</span></p>
+            </div>
+            <div class="space-y-4">
+                 <div><label for="withdraw-method" class="block text-sm font-medium text-gray-600 mb-2">পেমেন্ট মাধ্যম</label><select id="withdraw-method" class="w-full p-3 rounded-lg input-field"><option value="">কোন মাধ্যমে টাকা নিবেন?</option><option value="Nagad">নগদ</option><option value="bKash">বিকাশ</option><option value="Rocket">রকেট</option></select></div>
+                <div><label for="withdraw-amount" class="block text-sm font-medium text-gray-600 mb-2">টাকার পরিমাণ (BDT)</label><input id="withdraw-amount" type="number" placeholder="e.g., 500" class="w-full p-3 rounded-lg input-field"></div>
+                <div><label for="recipient-number" class="block text-sm font-medium text-gray-600 mb-2">আপনার পেমেন্ট নম্বর</label><input id="recipient-number" type="text" placeholder="যে নম্বরে টাকা গ্রহণ করবেন" class="w-full p-3 rounded-lg input-field"></div>
+                <button id="withdraw-btn" class="w-full p-3 rounded-lg btn-gradient">Submit Withdrawal</button>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://t.me/DIGITAL_WORK_JOBbot/PAYMENT?start=IDLOCZ" target="_blank" class="block w-full p-3 rounded-lg btn-gradient font-bold text-lg text-center">
+        Withdraw now
+    </a>
+    <div class="mt-6">
+        <h3 class="text-lg font-semibold mb-3">Withdrawal History</h3>
+        <div id="withdrawal-history-list" class="space-y-3"></div>
+    </div>
+</div>
+
+            <div id="sell-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center">Sell Your Account</h2>
+                <p class="text-gray-500 text-center mb-4">আপনার একাউন্ট বিক্রি করে আয় করুন</p>
+                <button id="sell-page-more-features-btn" class="w-full card-bg p-4 rounded-xl flex justify-between items-center text-left text-lg font-semibold">
+                    <span>⚡ More Features</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 text-gray-500"></i>
+                </button>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="card-bg p-4 rounded-xl text-center">
+                        <p class="text-sm text-gray-500 mb-1">আজকের sell থেকে ইনকাম</p>
+                        <p id="today-sell-income-display" class="text-xl font-bold text-green-500">৳0.00</p>
+                    </div>
+                    <div class="card-bg p-4 rounded-xl text-center">
+                        <p class="text-sm text-gray-500 mb-1">TOTAL Approve</p>
+                        <p id="total-sell-approve-display" class="text-xl font-bold text-blue-500">0</p>
+                    </div>
+                </div>
+                <div id="sell-item-list" class="space-y-4"></div>
+                <div><h3 class="text-lg font-semibold mb-3 mt-8">Your Sell History</h3><div id="sell-history-list" class="space-y-3"></div></div>
+            </div>
+
+            <div id="updates-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center">Latest Updates</h2>
+                <div id="updates-content" class="space-y-4"><p class="text-center text-gray-500">Loading updates...</p></div>
+            </div>
+
+            <div id="profile-page" class="p-4 space-y-6 sub-page">
+                <div class="card-bg p-6 rounded-2xl flex flex-col items-center text-center">
+                    <div class="relative mb-4">
+                        <img id="profile-pic" class="w-24 h-24 rounded-full border-2 border-[#0d6efd] object-cover hidden" src="" alt="Profile Picture">
+                        <div id="profile-initials-avatar" class="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center border-2 border-[#0d6efd]"><span id="profile-initials" class="text-3xl font-bold text-gray-600"></span></div>                        
+                    </div>
+                    <h3 id="profile-name" class="text-2xl font-bold">Loading...</h3>
+                    <p id="profile-username" class="text-gray-500">@username</p>
+                    <p id="profile-id" class="text-sm text-gray-400 mt-2">ID: 123456</p>
+                    <p id="profile-activation-status" class="mt-3 px-3 py-1 rounded-full text-sm font-semibold"></p>
+                    <p id="profile-leader" class="mt-3 text-md font-semibold text-gray-600"></p>
+                </div>
+<div class="mt-4 flex flex-wrap justify-center items-center gap-x-4 gap-y-2 text-sm text-gray-600">
+    <div class="flex items-center gap-1.5">
+        <i data-lucide="map-pin" class="w-4 h-4 text-gray-500"></i>
+        <span>From Bangladesh</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+        <i data-lucide="heart" class="w-4 h-4 text-gray-500"></i>
+        <span>Single</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+        <i data-lucide="briefcase" class="w-4 h-4 text-gray-500"></i>
+        <span>Work at Digital work job</span>
+    </div>
+</div>
+                
+                <div class="card-bg p-4 rounded-xl">
+                    <h3 class="text-sm font-medium text-gray-500 mb-2 text-center">Your Referral Code</h3>
+                    <div class="bg-blue-50 border-2 border-dashed border-blue-200 rounded-lg p-3 flex items-center justify-center">
+                        <span id="referral-code-display" class="text-lg font-bold text-gray-700 mr-4">LOADING...</span>
+                        <button id="copy-referral-btn" class="btn p-2 bg-gray-200 rounded-lg hover:bg-gray-300">
+                            <i data-lucide="copy" class="w-5 h-5 text-gray-600"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button id="more-features-btn" class="w-full card-bg p-4 rounded-xl flex justify-between items-center text-left text-lg font-semibold">
+                        <span>⚡ More Features</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 text-gray-500"></i>
+                    </button>
+                    <button id="toggle-account-details-btn" class="w-full card-bg p-4 rounded-xl flex justify-between items-center text-left text-lg font-semibold">
+                        <span>ACCOUNT DETAILS</span>
+                        <i id="account-details-chevron" data-lucide="chevron-down" class="w-6 h-6 text-gray-500 transition-transform duration-300"></i>
+                    </button>
+                    <div id="account-details-content" class="hidden card-bg p-6 rounded-xl space-y-4">
+                        <div class="flex items-center space-x-3"><i data-lucide="mail" class="w-5 h-5 text-gray-500"></i><div><p class="text-xs text-gray-500">Email Address</p><p id="profile-email" class="font-semibold text-gray-800">loading...</p></div></div>
+                        <div class="flex items-center space-x-3"><i data-lucide="smartphone" class="w-5 h-5 text-gray-500"></i><div><p class="text-xs text-gray-500">Mobile Number</p><p id="profile-mobile" class="font-semibold text-gray-800">loading...</p></div></div>
+                        <div class="flex items-center space-x-3"><i data-lucide="key-round" class="w-5 h-5 text-gray-500"></i><div><p class="text-xs text-gray-500">Password</p><p class="font-semibold text-gray-800">••••••••••</p></div></div>
+                        <button id="change-password-btn" class="w-full p-2 mt-4 rounded-lg btn-outline-accent">Change Password</button>
+                    </div>
+
+                    <a href="https://wa.me/8801799085951" target="_blank" class="w-full card-bg p-4 rounded-xl flex justify-between items-center text-left text-lg font-semibold">
+                        <span>CONTACT</span>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-gray-500"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center pt-6">
+                     <div class="flex justify-center items-center space-x-5 mb-4">
+<a href="https://www.facebook.com/share/1BWYyshTa9/" target="_blank" class="social-link bg-gray-100 p-3 rounded-full hover:bg-gray-200 transition-all duration-200">
+    <img src="https://i.postimg.cc/Qd3Hvyyv/20251002-030905.png" alt="Facebook Share" class="w-6 h-6">
+</a>
+<a href="https://youtube.com/@digitalwork200k?si=o7hpeSc3T6UFMqcN" target="_blank" class="social-link bg-gray-100 p-3 rounded-full hover:bg-gray-200 transition-all duration-200">
+    <img src="https://i.postimg.cc/3wbrrSt5/images-2.png" alt="YouTube Channel" class="w-6 h-6">
+</a>
+<a href="https://whatsapp.com/channel/0029VbC9Toz42Dcj9jBjSL14" target="_blank" class="social-link bg-gray-100 p-3 rounded-full hover:bg-gray-200 transition-all duration-200">
+    <img src="https://i.postimg.cc/JzmGSXBX/images.jpg" alt="WhatsApp Channel" class="w-6 h-6">
+</a>
+<a href="https://t.me/digitalworkjob" target="_blank" class="social-link bg-gray-100 p-3 rounded-full hover:bg-gray-200 transition-all duration-200">
+    <img src="https://i.postimg.cc/P5ZPR4xZ/images.png" alt="WhatsApp Channel" class="w-6 h-6">
+</a>
+                    </div>
+                    <p class="text-center text-gray-500 text-sm">Developed by <a href="https://t.me/SAIDULEP" target="_blank" class="font-semibold text-[#0d6efd] hover:underline">SAIDUL</a></p>
+                </div>
+            </div>
+
+            <div id="tasks-page" class="p-4 space-y-6 sub-page">
+                <div>
+                    <h2 class="text-xl font-bold text-center">🎯 Complete Tasks & Earn</h2>
+                    <p class="text-gray-400 text-center mb-4">ভিডিও দেখে কোড দিন, রিওয়ার্ড পান।</p>
+                    <div class="card-bg p-4 rounded-xl text-center mb-6">
+                        <p class="text-sm text-gray-500 mb-1">TOTAL Approved Tasks</p>
+                        <p id="total-tasks-approved-display" class="text-xl font-bold text-blue-500">0</p>
+                    </div>
+                    <div id="task-list" class="space-y-4">
+                        </div>
+                </div>
+            </div>
+
+            <div id="features-page" class="p-4 space-y-8 sub-page">
+                <div class="grid grid-cols-2 gap-4 text-center">
+                    <div class="card-bg p-4 rounded-xl">
+                        <p class="text-sm text-gray-500 mb-1">TOTAL ইনকাম</p>
+                        <p id="total-income-display" class="text-2xl font-bold text-green-500">৳0.00</p>
+                    </div>
+                    <div class="card-bg p-4 rounded-xl">
+                        <p class="text-sm text-gray-500 mb-1">TOTAL প্রত্যাহার</p>
+                        <p id="total-withdraw-display" class="text-2xl font-bold text-red-500">৳0.00</p>
+                    </div>
+                    <div class="card-bg p-4 rounded-xl">
+                        <p class="text-sm text-gray-500 mb-1">TOTAL ডিপোজিট</p>
+                        <p id="total-deposit-display" class="text-2xl font-bold text-sky-500">৳0.00</p>
+                    </div>
+                     <div class="card-bg p-4 rounded-xl">
+                        <p class="text-sm text-gray-500 mb-1">TOTAL Receive</p>
+                        <p id="total-receive-display" class="text-2xl font-bold text-yellow-500">৳0.00</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button id="features-deposit-btn" class="p-3 rounded-lg font-bold text-white bg-gradient-to-r from-green-500 to-emerald-500 shadow-lg btn">Deposit</button>
+                    <button id="features-withdraw-btn" class="p-3 rounded-lg font-bold text-white text-center bg-gradient-to-r from-red-500 to-rose-500 shadow-lg btn">Withdraw</button>
+                    <button id="features-receive-btn" class="p-3 rounded-lg font-bold text-white bg-gradient-to-r from-blue-500 to-sky-500 shadow-lg btn flex items-center justify-center gap-1">
+                        <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>
+                        <span>Receive</span>
+                    </button>
+                    <button id="features-send-btn" class="p-3 rounded-lg font-bold text-white bg-gradient-to-r from-amber-500 to-orange-500 shadow-lg btn">SEND</button>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Balance Transfer History</h3>
+                    <div id="transfer-history-list" class="space-y-3">
+                        <p class="text-gray-500 text-center">No transfer history found.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center">Admin Panel</h2>
+                <div class="card-bg p-5 rounded-xl space-y-4">
+                    <h3 class="font-semibold text-lg">Add New Mails</h3>
+                    <p class="text-sm text-gray-500">ফরম্যাট: <code class="bg-gray-100 p-1 rounded">email|password|refresh_token|client_id</code></p>
+                    <div><label for="mail-type-select" class="block text-sm font-medium text-gray-700 mb-1">Mail Type</label><select id="mail-type-select" class="w-full p-3 rounded-lg input-field"></select></div>
+                    <div><label for="mail-data-textarea" class="block text-sm font-medium text-gray-700 mb-1">Mail Data (one per line)</label><textarea id="mail-data-textarea" rows="10" placeholder="mail@example.com|password|refresh_token|client_id" class="w-full p-3 rounded-lg input-field font-mono text-xs"></textarea></div>
+                    <button id="add-mails-btn" class="w-full p-3 rounded-lg btn-gradient">Add Mails to Stock</button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <a href="#" class="nav-link-premium" data-page="updates-page"><i data-lucide="bell" class="icon"></i><span>Updates</span></a>
+            <a href="#" class="nav-link-premium" data-page="sell-page"><i data-lucide="tag" class="icon"></i><span>Sell</span></a>
+            <a href="#" class="nav-link-premium center-home-link" data-page="home-page"><i data-lucide="home" class="icon"></i></a>
+            <a href="#" class="nav-link-premium" data-page="tasks-page"><i data-lucide="list-checks" class="icon"></i><span>Tasks</span></a>
+            <a href="#" class="nav-link-premium" data-page="profile-page"><i data-lucide="user" class="icon"></i><span>Profile</span></a>
+            <a href="#" id="admin-nav-link" class="nav-link-premium hidden" data-page="admin-page"><i data-lucide="shield" class="icon"></i><span>Admin</span></a>
+        </nav>
+    </div>
+    
+    <div id="activation-prompt" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[100] p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-lg p-6 w-full max-w-sm text-center border border-gray-200 shadow-xl relative">
+            <button id="close-activation-prompt" class="absolute top-2 right-2 p-2 text-gray-400 hover:text-gray-600 rounded-full">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <i data-lucide="lock" class="w-12 h-12 text-yellow-500 mx-auto mb-4"></i>
+            <h3 class="text-xl font-bold mb-2">Account Inactive</h3>
+            <p id="activation-message" class="text-gray-600 mb-5">আপনার অ্যাকাউন্টটি ব্যবহার করার জন্য অ্যাক্টিভ করা প্রয়োজন।</p>
+            <button id="activate-account-btn" class="btn-gradient w-full px-8 py-3 rounded-lg">Activate Now</button>
+        </div>
+    </div>
+
+    <div id="custom-alert" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[101] p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-lg p-6 w-full max-w-sm text-center border border-gray-200 shadow-xl">
+            <p id="alert-message" class="mb-5 whitespace-pre-wrap"></p>
+            <button id="alert-ok-btn" class="btn-gradient px-8 py-2 rounded-lg">OK</button>
+        </div>
+    </div>
+    <div id="sell-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="card-bg rounded-2xl p-6 w-full max-w-sm space-y-4">
+            <h3 id="sell-modal-title" class="text-xl font-bold text-center text-accent-gradient">Sell Your Account</h3>
+            <p class="text-sm text-gray-500 text-center">অনুগ্রহ করে আপনার একাউন্টের সকল তথ্য দিন।</p>
+            <div id="sell-modal-fields-container" class="space-y-3 max-h-60 overflow-y-auto pr-2"></div>
+            <div class="flex gap-3 pt-2">
+                <button id="sell-modal-cancel" class="w-full p-3 rounded-lg btn-outline-accent">Cancel</button>
+                <button id="sell-modal-submit" class="w-full p-3 rounded-lg btn-gradient">Submit</button>
+            </div>
+        </div>
+    </div>
+    <div id="deposit-details-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="card-bg rounded-2xl p-6 w-full max-w-sm space-y-4">
+            <h3 class="text-xl font-bold text-center text-accent-gradient mb-4">How to Deposit</h3>
+            <div class="text-gray-700 space-y-3">
+                <p>السلام عليكم, আপনাকে স্বাগতম</p>
+                <p>আপনি কীভাবে ডিপোজিট করবেন:</p>
+                <ol class="list-decimal list-inside space-y-2 text-sm">
+                    <li>প্রথমে আপনি যে মাধ্যমে টাকা পাঠাতে চান (যেমন: নগদ, বিকাশ) সেটি নির্বাচন করুন।</li>
+                    <li>এরপর প্রদর্শিত নম্বরে আপনার কাঙ্খিত পরিমাণ টাকা পাঠান।</li>
+                    <li>টাকা পাঠানোর পর, নিচের ফর্মটি পূরণ করুন।</li>
+                    <li>আপনার পাঠানো টাকার মাধ্যম, পরিমাণ, নম্বর এবং Transaction ID (TxID) সঠিকভাবে লিখুন।</li>
+                    <li>সবশেষে "Submit Deposit" বাটনে ক্লিক করুন।</li>
+                </ol>
+                <p class="text-xs text-gray-400 mt-4">আপনার ডিপোজিট দ্রুত যাচাই করে ব্যালেন্সে যোগ করা হবে।</p>
+            </div>
+            <button id="deposit-details-ok-btn" class="w-full p-3 rounded-lg btn-gradient mt-4">Got It!</button>
+        </div>
+    </div>
+
+    <div id="change-password-modal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-[101] p-4 backdrop-blur-sm">
+        <div class="card-bg rounded-2xl p-6 w-full max-w-sm space-y-5 relative">
+            <button id="close-change-password-modal" class="absolute top-3 right-3 p-2 text-gray-400 hover:text-gray-600 rounded-full">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h3 class="text-xl font-bold text-center text-accent-gradient">পাসওয়ার্ড পরিবর্তন করুন</h3>
+            
+            <div>
+                <label for="current-password" class="block text-sm font-medium text-gray-600 mb-2">আপনার বর্তমান পাসওয়ার্ড</label>
+                <input id="current-password" type="password" placeholder="বর্তমান পাসওয়ার্ড" class="w-full p-3 rounded-lg input-field">
+                <div class="text-right mt-1">
+                    <a href="#" id="modal-forgot-password-link" class="text-sm font-semibold text-[#0d6efd] hover:underline">ভুলে গেছি?</a>
+                </div>
+            </div>
+
+            <div>
+                <label for="new-password" class="block text-sm font-medium text-gray-600 mb-2">নতুন পাসওয়ার্ড</label>
+                <input id="new-password" type="password" placeholder="নতুন পাসওয়ার্ড" class="w-full p-3 rounded-lg input-field">
+            </div>
+
+            <div>
+                <label for="confirm-new-password" class="block text-sm font-medium text-gray-600 mb-2">নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+                <input id="confirm-new-password" type="password" placeholder="নতুন পাসওয়ার্ড নিশ্চিত করুন" class="w-full p-3 rounded-lg input-field">
+            </div>
+
+            <button id="submit-change-password-btn" class="w-full p-3 rounded-lg btn-gradient">পাসওয়ার্ড পরিবর্তন করুন</button>
+        </div>
+    </div>
+<script type="module">
+        // =================================================================================
+        const ADMIN_UID = "apYoP2ZZt4bqyK23yVebYdKhpEQ2"; // <-- আপনার অ্যাডমিন User ID
+        // **** REMOVED: FAKE_EMAIL_DOMAIN is no longer needed for signup ****
+        // =================================================================================
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyCEPKLp_o_Cm01Tt_Yl2YEBXSdy_3gd128",
+          authDomain: "digital-work-job-e39c7.firebaseapp.com",
+          databaseURL: "https://digital-work-job-e39c7-default-rtdb.firebaseio.com",
+          projectId: "digital-work-job-e39c7",
+          storageBucket: "digital-work-job-e39c7.firebasestorage.app",
+          messagingSenderId: "1003757829039",
+          appId: "1:1003757829039:web:0592ccbc932d92d0310d5a"
+        };
+        
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        // MODIFIED: Added EmailAuthProvider, reauthenticateWithCredential, updatePassword
+        import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, addDoc, serverTimestamp, query, where, getDocs, orderBy, limit, runTransaction, getCountFromServer, writeBatch, updateDoc, increment } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let userData = null;
+        let appConfig = {};
+        
+        const loader = document.getElementById('loader');
+        const activationPrompt = document.getElementById('activation-prompt');
+        
+        window.onload = () => {
+            try {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            } catch (e) { console.warn("Telegram WebApp script failed to initialize."); }
+            lucide.createIcons();
+            setupEventListeners();
+            setupBanner(); 
+            if (localStorage.getItem('rememberedMobile')) {
+                document.getElementById('login-mobile').value = localStorage.getItem('rememberedMobile');
+                document.getElementById('remember-me').checked = true;
+            }
+            showMainPage('auth-section');
+            loader.style.display = 'none';
+            onAuthStateChanged(auth, handleAuthStateChange);
+        };
+
+    
+        function checkActivation() {
+            if (currentUser && userData && !userData.isActivated) {
+                const activationFee = appConfig.activationFee || 0;
+                document.getElementById('activation-message').innerText = `আপনার অ্যাকাউন্টটি ব্যবহার করার জন্য অ্যাক্টিভ করা প্রয়োজন। অ্যাক্টিভেশন ফি: ৳${activationFee.toFixed(2)}`;
+                activationPrompt.classList.remove('hidden');
+                lucide.createIcons();
+                return false;
+            }
+            activationPrompt.classList.add('hidden');
+            return true;
+        }
+
+        async function handleAuthStateChange(user) {
+            loader.style.display = 'flex';
+            if (user) {
+                currentUser = user;
+                await Promise.all([fetchAppConfig(), fetchUserData()]);
+                if (userData && userData.isBlocked) {
+                    showAlert("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে।");
+                    await signOut(auth);
+                    loader.style.display = 'none';
+                    return;
+                }
+                if (currentUser.uid === ADMIN_UID) {
+                    document.getElementById('admin-nav-link').classList.remove('hidden');
+                }
+                updateUI();
+                showMainPage('app-container');
+                navigateTo('home-page');
+                if (userData && !userData.isActivated) {
+                    checkActivation(); 
+                }
+            } else {
+                currentUser = null;
+                userData = null;
+                showMainPage('auth-section');
+            }
+            loader.style.display = 'none';
+        }
+
+        async function fetchUserData() {
+            if (!currentUser) return;
+            const userRef = doc(db, "users", currentUser.uid);
+            const userSnap = await getDoc(userRef);
+            if (userSnap.exists()) userData = userSnap.data();
+        }
+
+        async function fetchAppConfig() {
+            const configRef = doc(db, "config", "main");
+            const configSnap = await getDoc(configRef);
+            appConfig = configSnap.exists() ? configSnap.data() : { mails: [], sellableItems: [], activationFee: 50, referralBonus: 10, minWithdraw: 100 };
+        }
+        
+        function updateUI() {
+            if (!userData) return;
+            const balance = (userData.balance || 0).toFixed(2);
+            document.getElementById('balance-display').textContent = `৳${balance}`;
+            document.getElementById('header-balance-display').textContent = `৳${balance}`;
+        }
+
+        function showMainPage(pageId) {
+            document.querySelectorAll('.main-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.sub-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link-premium').forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+            const pageLoadFunctions = {
+                'pay-page': loadPaymentHistory,
+                'sell-page': () => { loadSellItems(); loadSellHistory(); },
+                'updates-page': loadUpdates,
+                'admin-page': populateAdminMailTypes,
+                'profile-page': loadProfilePage,
+                'features-page': loadFeaturesPage,
+                'tasks-page': ldTasks,
+                'withdraw-page': loadWithdrawPage
+            };
+            if (pageLoadFunctions[pageId]) pageLoadFunctions[pageId]();
+            lucide.createIcons();
+        }
+        window.navigateTo = navigateTo;
+
+        function setupEventListeners() {
+            document.getElementById('show-signup').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('login-view').classList.add('hidden'); document.getElementById('signup-view').classList.remove('hidden'); document.getElementById('auth-message').innerText = 'Create your account to continue.'; });
+            document.getElementById('show-login').addEventListener('click', (e) => { e.preventDefault(); document.getElementById('signup-view').classList.add('hidden'); document.getElementById('login-view').classList.remove('hidden'); document.getElementById('auth-message').innerText = 'Welcome! Please log in or sign up.'; });
+            document.getElementById('signup-btn').addEventListener('click', handleSignup);
+            document.getElementById('login-btn').addEventListener('click', handleLogin);
+            document.getElementById('forgot-password').addEventListener('click', handleForgotPassword);
+            document.querySelectorAll('.nav-link-premium').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); navigateTo(link.dataset.page); }));
+            
+            document.getElementById('header-withdraw-btn').addEventListener('click', () => navigateTo('withdraw-page'));
+            document.getElementById('home-deposit-btn').addEventListener('click', () => navigateTo('pay-page'));
+            
+            document.getElementById('deposit-btn').addEventListener('click', handleDepositRequest);
+            document.getElementById('withdraw-btn').addEventListener('click', handleWithdrawRequest);
+
+            document.getElementById('add-mails-btn').addEventListener('click', handleAddMails);
+            
+            document.getElementById('toggle-account-details-btn').addEventListener('click', () => { document.getElementById('account-details-content').classList.toggle('hidden'); document.getElementById('account-details-chevron').classList.toggle('rotate-180'); });
+            document.getElementById('sell-modal-cancel').addEventListener('click', () => document.getElementById('sell-modal').classList.add('hidden'));
+            document.getElementById('deposit-details-btn').addEventListener('click', () => document.getElementById('deposit-details-modal').classList.remove('hidden'));
+            document.getElementById('deposit-details-ok-btn').addEventListener('click', () => document.getElementById('deposit-details-modal').classList.add('hidden'));
+            
+            document.getElementById('sell-page-more-features-btn').addEventListener('click', () => { if(checkActivation()) navigateTo('features-page'); });
+            document.getElementById('more-features-btn').addEventListener('click', () => { if(checkActivation()) navigateTo('features-page'); });
+            
+            document.getElementById('features-deposit-btn').addEventListener('click', () => navigateTo('pay-page'));
+            document.getElementById('features-withdraw-btn').addEventListener('click', () => navigateTo('withdraw-page'));
+            document.getElementById('features-receive-btn').addEventListener('click', handleReceive);
+            document.getElementById('features-send-btn').addEventListener('click', handleSend);
+            document.getElementById('copy-referral-btn').addEventListener('click', () => copyToClipboard(userData.referralCode, document.getElementById('copy-referral-btn')));
+            document.getElementById('activate-account-btn').addEventListener('click', handleActivation);
+            document.getElementById('close-activation-prompt').addEventListener('click', () => activationPrompt.classList.add('hidden'));
+
+            // --- START: MODIFIED/NEW EVENT LISTENERS FOR CHANGE PASSWORD ---
+            document.getElementById('change-password-btn').addEventListener('click', () => {
+                document.getElementById('change-password-modal').classList.remove('hidden');
+                lucide.createIcons();
+            });
+            
+            document.getElementById('close-change-password-modal').addEventListener('click', () => {
+                document.getElementById('change-password-modal').classList.add('hidden');
+            });
+            
+            document.getElementById('modal-forgot-password-link').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('change-password-modal').classList.add('hidden');
+                handleChangePassword(); // This function already sends a reset email
+            });
+
+            document.getElementById('submit-change-password-btn').addEventListener('click', handleUpdatePassword);
+            // --- END: MODIFIED/NEW EVENT LISTENERS FOR CHANGE PASSWORD ---
+        }
+        
+        async function handleActivation() {
+            const activationFee = appConfig.activationFee || 0;
+            if (userData.balance < activationFee) {
+                showAlert(`আপনার ব্যালেন্স কম। অ্যাকাউন্ট অ্যাক্টিভ করতে ৳${activationFee.toFixed(2)} প্রয়োজন। অনুগ্রহ করে ডিপোজিট করুন।`);
+                activationPrompt.classList.add('hidden');
+                navigateTo('pay-page');
+                return;
+            }
+
+            if (!confirm(`আপনি কি ৳${activationFee.toFixed(2)} দিয়ে আপনার অ্যাকাউন্টটি অ্যাক্টিভ করতে চান?`)) return;
+            
+            loader.style.display = 'flex';
+            const userRef = doc(db, "users", currentUser.uid);
+
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const userDoc = await transaction.get(userRef);
+                    if (!userDoc.exists() || userDoc.data().isActivated) throw "অ্যাকাউন্ট ইতিমধ্যে অ্যাক্টিভ আছে।";
+                    if (userDoc.data().balance < activationFee) throw "অপর্যাপ্ত ব্যালেন্স।";
+
+                    transaction.update(userRef, { balance: increment(-activationFee), isActivated: true });
+
+                    const referrerId = userDoc.data().referredBy;
+                    if (referrerId) {
+                        const referrerRef = doc(db, "users", referrerId);
+                        const referralBonus = appConfig.referralBonus || 0;
+                        transaction.update(referrerRef, { balance: increment(referralBonus) });
+                    }
+                });
+
+                await fetchUserData(); 
+                updateUI();
+                activationPrompt.classList.add('hidden');
+                showAlert("অভিনন্দন! আপনার অ্যাকাউন্ট সফলভাবে অ্যাক্টিভ করা হয়েছে।");
+                loadProfilePage();
+
+            } catch (error) {
+                console.error("Activation failed:", error);
+                showAlert(typeof error === 'string' ? error : "অ্যাকাউন্ট অ্যাক্টিভ করতে সমস্যা হয়েছে।");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        async function handleSignup() {
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const mobile = document.getElementById('signup-mobile').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirmPassword = document.getElementById('signup-confirm-password').value;
+            const referralCode = document.getElementById('signup-referral').value.trim();
+
+            if (!name || !email || !mobile || !password) return showAlert("অনুগ্রহ করে সকল তথ্য পূরণ করুন।");
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) return showAlert("অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।");
+            if (password !== confirmPassword) return showAlert("পাসওয়ার্ড দুটি মিলছে না।");
+            if (!/^01\d{9}$/.test(mobile)) {
+                return showAlert("অনুগ্রহ করে একটি সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন যা 01 দিয়ে শুরু হয়।");
+            }
+
+            loader.style.display = 'flex';
+            
+            try {
+                const mobileQuery = query(collection(db, "users"), where("mobileNumber", "==", mobile), limit(1));
+                const mobileSnapshot = await getDocs(mobileQuery);
+                if (!mobileSnapshot.empty) {
+                    loader.style.display = 'none';
+                    return showAlert("এই মোবাইল নম্বরটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে।");
+                }
+
+                let referredByUID = null;
+                if (referralCode) {
+                    if (!/^01\d{9}$/.test(referralCode)) {
+                         showAlert("রেফারেল কোডটি সঠিক নয়। এটি একটি ১১ ডিজিটের মোবাইল নম্বর হতে হবে।");
+                    } else {
+                        const q = query(collection(db, "users"), where("mobileNumber", "==", referralCode), limit(1));
+                        const querySnapshot = await getDocs(q);
+                        if (!querySnapshot.empty) {
+                            referredByUID = querySnapshot.docs[0].id;
+                        } else {
+                            showAlert("রেফারেল নম্বরটি খুঁজে পাওয়া যায়নি, তবুও আপনি সাইন আপ চালিয়ে যেতে পারেন।");
+                        }
+                    }
+                }
+
+                const { user } = await createUserWithEmailAndPassword(auth, email, password);
+                
+                const newUserRef = doc(db, "users", user.uid);
+                const newUserData = { 
+                    uid: user.uid, 
+                    name: name, 
+                    email: email,
+                    mobileNumber: mobile, 
+                    balance: 0, 
+                    createdAt: serverTimestamp(), 
+                    isBlocked: false, 
+                    isActivated: false,
+                    referralCode: mobile,
+                    referredBy: referredByUID
+                };
+
+                await setDoc(newUserRef, newUserData);
+                userData = newUserData; 
+
+            } catch (error) { 
+                if (error.code === 'auth/email-already-in-use') {
+                    showAlert("এই ইমেইল ঠিকানাটি দিয়ে ইতিমধ্যে একটি অ্যাকাউন্ট তৈরি করা হয়েছে।");
+                } else {
+                    console.error("Signup Error:", error);
+                    showAlert(error.message);
+                }
+            } finally { 
+                loader.style.display = 'none'; 
+            }
+        }
+
+        async function handleLogin() {
+            const mobile = document.getElementById('login-mobile').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!mobile || !password) return showAlert("আপনার মোবাইল নাম্বার এবং পাসওয়ার্ড লিখুন।");
+             if (!/^01\d{9}$/.test(mobile)) {
+                return showAlert("আপনার সঠিক নাম্বার দিন");
+            }
+            
+            loader.style.display = 'flex';
+
+            try { 
+                const q = query(collection(db, "users"), where("mobileNumber", "==", mobile), limit(1));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    throw new Error("auth/user-not-found");
+                }
+
+                const userEmail = querySnapshot.docs[0].data().email;
+                
+                await signInWithEmailAndPassword(auth, userEmail, password);
+
+                if (document.getElementById('remember-me').checked) {
+                    localStorage.setItem('rememberedMobile', mobile);
+                } else {
+                    localStorage.removeItem('rememberedMobile');
+                }
+            } 
+            catch (error) { 
+                if (error.code === 'auth/user-not-found' || error.message === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                    showAlert("মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।");
+                } else {
+                    console.error("Login Error:", error);
+                    showAlert(error.message);
+                }
+            } 
+            finally { loader.style.display = 'none'; }
+        }
+        
+        async function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = prompt("আপনার পাসওয়ার্ড রিসেট করতে, অনুগ্রহ করে আপনার অ্যাকাউন্টের সাথে যুক্ত ইমেইল ঠিকানাটি লিখুন:");
+            if (!email) return;
+
+            loader.style.display = 'flex';
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showAlert(`পাসওয়ার্ড রিসেট করার জন্য একটি লিঙ্ক আপনার ইমেইলে (${email}) পাঠানো হয়েছে। অনুগ্রহ করে আপনার ইনবক্স চেক করুন।`);
+            } catch (error) {
+                console.error("Forgot Password Error:", error);
+                if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-email') {
+                    showAlert("এই ইমেইল দিয়ে কোনো অ্যাকাউন্ট খুঁজে পাওয়া যায়নি।");
+                } else {
+                    showAlert(`একটি সমস্যা হয়েছে: ${error.message}`);
+                }
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+        
+        async function loadProfilePage() {
+            if (!userData) return;
+
+            const leaderElement = document.getElementById('profile-leader');
+            leaderElement.textContent = ''; 
+            if (userData.referredBy) {
+                const referrerRef = doc(db, "users", userData.referredBy);
+                const referrerSnap = await getDoc(referrerRef);
+                if (referrerSnap.exists()) {
+                    leaderElement.innerHTML = `Your Leader: <span class="text-accent-gradient">${referrerSnap.data().name}</span>`;
+                } else {
+                     leaderElement.textContent = 'Leader not found';
+                }
+            } else {
+                leaderElement.textContent = 'You joined without a referral.';
+            }
+
+            const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+            const profilePic = document.getElementById('profile-pic');
+            const avatarDiv = document.getElementById('profile-initials-avatar');
+            if (tgUser) {
+                 // Telegram specific logic here...
+            } else {
+                const initials = userData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                document.getElementById('profile-initials').textContent = initials;
+                profilePic.classList.add('hidden');
+                avatarDiv.classList.remove('hidden');
+            }
+
+            document.getElementById('profile-name').textContent = userData.name;
+            document.getElementById('profile-username').textContent = `@${userData.mobileNumber}`;
+            document.getElementById('profile-id').textContent = `User UID: ${currentUser.uid.substring(0, 10)}...`;
+            document.getElementById('profile-email').textContent = userData.email;
+            document.getElementById('profile-mobile').textContent = userData.mobileNumber;
+            document.getElementById('referral-code-display').textContent = userData.referralCode;
+
+            const activationStatusElement = document.getElementById('profile-activation-status');
+            if (userData.isActivated) {
+                activationStatusElement.textContent = 'Active Account';
+                activationStatusElement.className = 'mt-3 px-3 py-1 rounded-full text-sm font-semibold bg-green-100 text-green-700';
+            } else {
+                activationStatusElement.textContent = 'Inactive Account';
+                activationStatusElement.className = 'mt-3 px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-700';
+            }
+        }
+
+        async function handleChangePassword() {
+            if (!userData || !userData.email) return showAlert('Error: Could not find your email address.');
+            if (!confirm(`পাসওয়ার্ড পরিবর্তন করার জন্য একটি রিসেট লিঙ্ক আপনার ইমেইলে (${userData.email}) পাঠানো হবে। আপনি কি রাজি আছেন?`)) return;
+            
+            loader.style.display = 'flex';
+            try {
+                await sendPasswordResetEmail(auth, userData.email);
+                showAlert(`একটি পাসওয়ার্ড রিসেট লিঙ্ক সফলভাবে আপনার ইমেইলে পাঠানো হয়েছে।`);
+            } catch (error) {
+                showAlert(`Error: ${error.message}`);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+        
+        // NEW FUNCTION to handle password update from modal
+        async function handleUpdatePassword() {
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmNewPassword = document.getElementById('confirm-new-password').value;
+
+            if (!currentPassword || !newPassword || !confirmNewPassword) {
+                return showAlert("অনুগ্রহ করে সকল ঘর পূরণ করুন।");
+            }
+
+            if (newPassword.length < 6) {
+                return showAlert("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+            }
+
+            if (newPassword !== confirmNewPassword) {
+                return showAlert("নতুন পাসওয়ার্ড এবং নিশ্চিতকরণ পাসওয়ার্ড মিলছে না।");
+            }
+
+            loader.style.display = 'flex';
+
+            try {
+                const user = auth.currentUser;
+                if (!user || !user.email) {
+                    throw new Error("ব্যবহারকারী লগইন করা নেই অথবা ইমেইল খুঁজে পাওয়া যায়নি।");
+                }
+
+                // Step 1: Re-authenticate the user for security
+                const credential = EmailAuthProvider.credential(user.email, currentPassword);
+                await reauthenticateWithCredential(user, credential);
+
+                // Step 2: If re-authentication is successful, update the password
+                await updatePassword(user, newPassword);
+                
+                // Clear fields and hide modal
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-new-password').value = '';
+                document.getElementById('change-password-modal').classList.add('hidden');
+
+                showAlert("আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।");
+
+            } catch (error) {
+                console.error("Password Update Error:", error);
+                if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                    showAlert("আপনার বর্তমান পাসওয়ার্ড সঠিক নয়।");
+                } else if (error.code === 'auth/too-many-requests') {
+                    showAlert("অনেকবার ভুল চেষ্টা করার কারণে আপনার অ্যাকাউন্ট সাময়িকভাবে লক করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
+                } else {
+                    showAlert("পাসওয়ার্ড পরিবর্তন করার সময় একটি সমস্যা হয়েছে।");
+                }
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        async function handleDepositRequest() {
+            const method = document.getElementById('deposit-method').value;
+            const amount = parseInt(document.getElementById('deposit-amount').value);
+            const senderNumber = document.getElementById('sender-number').value.trim();
+            const transactionId = document.getElementById('deposit-txid').value.trim();
+            if (!method || !amount || amount <= 0 || !senderNumber || !transactionId) return showAlert("অনুগ্রহ করে সমস্ত তথ্য সঠিকভাবে পূরণ করুন।");
+            loader.style.display = 'flex';
+            try {
+                const depositQuery = query(collection(db, "deposits"), where("transactionId", "==", transactionId), where("status", "in", ["pending", "approved"]));
+                const querySnapshot = await getDocs(depositQuery);
+                if (!querySnapshot.empty) {
+                    loader.style.display = 'none';
+                    return showAlert("এই Transaction ID দিয়ে ইতিমধ্যে একটি ডিপোজিট অনুরোধ জমা দেওয়া হয়েছে।");
+                }
+                await addDoc(collection(db, "deposits"), {
+                    userId: currentUser.uid, userName: userData.name, method: method, amount: amount,
+                    senderNumber: senderNumber, transactionId: transactionId, status: "pending", requestedAt: serverTimestamp()
+                });
+                showAlert("আপনার ডিপোজিট অনুরোধ সফলভাবে জমা হয়েছে।");
+                document.getElementById('deposit-method').value = '';
+                document.getElementById('deposit-amount').value = '';
+                document.getElementById('sender-number').value = '';
+                document.getElementById('deposit-txid').value = '';
+                loadPaymentHistory();
+            } catch (error) {
+                showAlert("ডিপোজিট অনুরোধ জমা দিতে একটি সমস্যা হয়েছে।");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        async function loadPaymentHistory() {
+            const historyList = document.getElementById('payment-history-list');
+            historyList.innerHTML = '<p class="text-gray-500">হিস্টি লোড হচ্ছে...</p>';
+            try {
+                const q = query(collection(db, "deposits"), where("userId", "==", currentUser.uid), orderBy("requestedAt", "desc"));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) return historyList.innerHTML = '<p class="text-gray-500 text-center">কোনো রেকর্ড পাওয়া যায়নি।</p>';
+
+                historyList.innerHTML = snapshot.docs.map(doc => {
+                    const item = doc.data();
+                    let statusColor, statusIcon;
+                    switch (item.status) {
+                        case 'approved': statusColor = 'text-green-500'; statusIcon = 'check-circle-2'; break;
+                        case 'rejected': statusColor = 'text-red-500'; statusIcon = 'x-circle'; break;
+                        default: statusColor = 'text-yellow-500'; statusIcon = 'hourglass';
+                    }
+                    const date = item.requestedAt ? item.requestedAt.toDate().toLocaleDateString('en-GB') : 'N/A';
+                    return `<div class="card-bg p-3 rounded-lg flex items-center justify-between"><div class="flex items-center gap-3"><i data-lucide="${statusIcon}" class="w-6 h-6 ${statusColor}"></i><div><p class="font-semibold">${item.type || 'Deposit'} - ${item.method}</p><p class="text-xs text-gray-500">${date}</p></div></div><div class="text-right"><p class="font-bold text-lg">৳${item.amount}</p><p class="font-semibold ${statusColor} capitalize text-xs">${item.status}</p></div></div>`;
+                }).join('');
+                lucide.createIcons();
+            } catch (error) {
+                historyList.innerHTML = '<p class="text-red-500 text-center">হিস্টি লোড করা যায়নি।</p>';
+            }
+        }
+
+        async function loadWithdrawPage() {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন টাকা তোলার জন্য।");
+                checkActivation();
+                return;
+            }
+            const minWithdraw = appConfig.minWithdraw || 100;
+            document.getElementById('withdraw-balance-display').textContent = `৳${(userData.balance || 0).toFixed(2)}`;
+            document.getElementById('min-withdraw-display').textContent = `৳${minWithdraw.toFixed(2)}`;
+            loadWithdrawHistory();
+        }
+
+      async function handleWithdrawRequest() {
+            const method = document.getElementById('withdraw-method').value;
+            const amount = parseFloat(document.getElementById('withdraw-amount').value);
+            const number = document.getElementById('recipient-number').value.trim();
+            const minWithdraw = appConfig.minWithdraw || 100;
+
+            if (!method || !amount || !number) return showAlert("অনুগ্রহ করে সমস্ত তথ্য সঠিকভাবে পূরণ করুন।");
+            if (isNaN(amount) || amount <= 0) return showAlert("অনুগ্রহ করে সঠিক পরিমাণ লিখুন।");
+            if (amount < minWithdraw) return showAlert(`সর্বনিম্ন ৳${minWithdraw.toFixed(2)} টাকা তোলা যাবে।`);
+            if (amount > userData.balance) return showAlert("আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই।");
+
+            loader.style.display = 'flex';
+            try {
+                await addDoc(collection(db, "withdrawals"), {
+                    userId: currentUser.uid,
+                    userName: userData.name,
+                    method: method,
+                    amount: amount,
+                    number: number,
+                    status: "pending",
+                    requestedAt: serverTimestamp()
+                });
+                
+                const userRef = doc(db, "users", currentUser.uid);
+                await updateDoc(userRef, { balance: increment(-amount) });
+                userData.balance -= amount; 
+                
+                showAlert("আপনার উইথড্র অনুরোধ সফলভাবে জমা হয়েছে।");
+                updateUI();
+                
+                document.getElementById('withdraw-method').value = '';
+                document.getElementById('withdraw-amount').value = '';
+                document.getElementById('recipient-number').value = '';
+                
+                loadWithdrawPage();
+            } catch (error) {
+                showAlert("উইথড্র অনুরোধ জমা দিতে একটি সমস্যা হয়েছে।");
+                console.error("Withdrawal Error: ", error);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+        
+        async function loadWithdrawHistory() {
+            const historyList = document.getElementById('withdrawal-history-list');
+            historyList.innerHTML = '<p class="text-gray-500">ইতিহাস লোড হচ্ছে...</p>';
+            try {
+                const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid), orderBy("requestedAt", "desc"));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) return historyList.innerHTML = '<p class="text-gray-500 text-center">কোনো রেকর্ড পাওয়া যায়নি।</p>';
+
+                historyList.innerHTML = snapshot.docs.map(doc => {
+                    const item = doc.data();
+                    let statusColor, statusIcon;
+                    switch (item.status) {
+                        case 'approved': statusColor = 'text-green-500'; statusIcon = 'check-circle-2'; break;
+                        case 'rejected': statusColor = 'text-red-500'; statusIcon = 'x-circle'; break;
+                        default: statusColor = 'text-yellow-500'; statusIcon = 'hourglass';
+                    }
+                    const date = item.requestedAt ? item.requestedAt.toDate().toLocaleDateString('en-GB') : 'N/A';
+                    return `<div class="card-bg p-3 rounded-lg flex items-center justify-between"><div class="flex items-center gap-3"><i data-lucide="${statusIcon}" class="w-6 h-6 ${statusColor}"></i><div><p class="font-semibold">Withdraw - ${item.method}</p><p class="text-xs text-gray-500">${date}</p></div></div><div class="text-right"><p class="font-bold text-lg">৳${item.netAmount ? item.netAmount.toFixed(2) : item.amount.toFixed(2)}</p><p class="font-semibold ${statusColor} capitalize text-xs">${item.status}</p></div></div>`;
+                }).join('');
+                lucide.createIcons();
+            } catch (error) {
+                historyList.innerHTML = '<p class="text-red-500 text-center">ইতিহাস লোড করা যায়নি।</p>';
+            }
+        }
+        
+        async function loadSellItems() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+
+            const todaySellQuery = query(
+                collection(db, "sell_requests"),
+                where("userId", "==", currentUser.uid),
+                where("status", "==", "approved"),
+                where("requestedAt", ">=", today),
+                where("requestedAt", "<", tomorrow)
+            );
+            const totalApprovedSellQuery = query(
+                collection(db, "sell_requests"),
+                where("userId", "==", currentUser.uid),
+                where("status", "==", "approved")
+            );
+
+            const [todaySellSnapshot, totalApprovedSellSnapshot] = await Promise.all([
+                getDocs(todaySellQuery),
+                getDocs(totalApprovedSellQuery)
+            ]);
+
+            const todaySellIncome = todaySellSnapshot.docs.reduce((sum, doc) => sum + doc.data().askingPrice, 0);
+            const totalApprovedSellCount = totalApprovedSellSnapshot.size;
+
+            document.getElementById('today-sell-income-display').textContent = `৳${todaySellIncome.toFixed(2)}`;
+            document.getElementById('total-sell-approve-display').textContent = totalApprovedSellCount;
+
+
+            const sellList = document.getElementById('sell-item-list');
+            sellList.innerHTML = '';
+            const sellableItems = (appConfig.sellableItems || []).filter(item => item.isEnabled === true);
+            
+            if (sellableItems.length === 0) {
+                sellList.innerHTML = '<p class="text-gray-500 text-center">বিক্রি করার জন্য কোনো আইটেম এখন উপলব্ধ নেই।</p>';
+                return;
+            }
+            
+            sellableItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'card-bg p-4 rounded-xl space-y-3';
+                let sellButtonDisabled = userData && !userData.isActivated ? 'disabled' : '';
+                let sellButtonClass = userData && !userData.isActivated ? 'btn-disabled' : 'btn-gradient';
+                itemDiv.innerHTML = `<div class="flex justify-between items-center"><div class="flex items-center gap-3"><img src="${item.logoUrl || ''}" class="w-8 h-8 rounded-full object-cover" alt="${item.type} logo"><h3 class="font-bold text-lg">${item.type}</h3></div><button class="btn-outline-accent px-3 py-1 text-xs rounded-md">Details</button></div><div class="grid grid-cols-3 text-center items-center pt-2 border-t border-gray-200"><div class="py-2"><span class="bg-green-100 text-green-700 text-xs font-semibold px-2 py-1 rounded-full">${item.reportText || ''}</span></div><div class="py-2"><p class="font-bold text-lg text-blue-600">৳${item.price}</p></div><div class="py-2"><p class="font-semibold text-sky-600">${item.availabilityText || 'N/A'}</p></div></div><button class="${sellButtonClass} w-full py-2 rounded-lg text-md font-bold" ${sellButtonDisabled}>SELL NOW</button>`;
+                
+                itemDiv.querySelector('.btn-outline-accent').onclick = () => showSellDetails(item.details);
+                itemDiv.querySelector(`.${sellButtonClass}`).onclick = () => {
+                    if (!userData.isActivated) {
+                        showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন 'SELL NOW' ব্যবহার করার জন্য।");
+                        checkActivation();
+                        return;
+                    }
+                    openSellModal(item.type, item.details);
+                };
+                sellList.appendChild(itemDiv);
+            });
+            lucide.createIcons();
+        }
+
+        window.showSellDetails = function(details) {
+            showAlert(`Details\n\n${details}`);
+        }
+
+        window.openSellModal = function(type, itemDetails) {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন 'SELL NOW' ব্যবহার করার জন্য।");
+                checkActivation(); 
+                return;
+            }
+            const modal = document.getElementById('sell-modal');
+            const itemConfig = (appConfig.sellableItems || []).find(item => item.type === type && item.details === itemDetails);
+            if (!itemConfig) return showAlert("Error: Item configuration not found.");
+            document.getElementById('sell-modal-title').textContent = `Sell ${itemConfig.type}`;
+            const fieldsContainer = document.getElementById('sell-modal-fields-container');
+            fieldsContainer.innerHTML = '';
+            itemConfig.fields.forEach(field => {
+                fieldsContainer.insertAdjacentHTML('beforeend', `<div><label class="block text-xs font-medium text-gray-600 mb-1">${field.name}</label><input type="${field.type || 'text'}" data-field-name="${field.name}" placeholder="${field.placeholder}" class="w-full p-3 rounded-lg input-field font-mono text-sm"></div>`);
+            });
+            document.getElementById('sell-modal-submit').onclick = () => handleSellRequest(itemConfig);
+            modal.classList.remove('hidden');
+        }
+        
+        async function handleSellRequest(itemConfig) {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন 'SELL NOW' ব্যবহার করার জন্য।");
+                checkActivation(); 
+                return;
+            }
+            const accountDetails = {};
+            let isValid = true;
+            document.querySelectorAll('#sell-modal-fields-container input').forEach(input => {
+                const fieldName = input.dataset.fieldName;
+                const value = input.value.trim();
+                if (!value) isValid = false;
+                accountDetails[fieldName] = value;
+            });
+            if (!isValid) return showAlert("Please fill in all fields.");
+            
+            document.getElementById('sell-modal').classList.add('hidden');
+            loader.style.display = 'flex';
+
+            try {
+                const existingSellQuery = query(
+                    collection(db, "sell_requests"),
+                    where("userId", "==", currentUser.uid),
+                    where("accountType", "==", itemConfig.type),
+                    where("status", "in", ["pending", "approved"])
+                );
+                const existingSellSnapshot = await getDocs(existingSellQuery);
+
+                if (!existingSellSnapshot.empty) {
+                    showAlert(`আপনি ইতিমধ্যেই এই "${itemConfig.type}" অ্যাকাউন্ট বিক্রির জন্য জমা দিয়েছেন`);
+                    loader.style.display = 'none';
+                    return;
+                }
+
+                await addDoc(collection(db, "sell_requests"), { userId: currentUser.uid, userName: userData.name, accountType: itemConfig.type, accountDetails, askingPrice: itemConfig.price, status: "pending", requestedAt: serverTimestamp() });
+                showAlert("Your sell request has been submitted successfully.");
+                loadSellHistory();
+            } catch (error) { showAlert("There was a problem submitting your request."); } 
+            finally { loader.style.display = 'none'; }
+        }
+
+        async function loadSellHistory() {
+            const historyList = document.getElementById('sell-history-list');
+            historyList.innerHTML = '<p class="text-gray-500 text-center">Loading history...</p>';
+            try {
+                const q = query(collection(db, "sell_requests"), where("userId", "==", currentUser.uid), orderBy("requestedAt", "desc"));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) return historyList.innerHTML = '<p class="text-gray-500 text-center">আপনি এখনো কোনো একাউন্ট সেল দেননি</p>';
+                historyList.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const item = doc.data();
+                    const statusColor = item.status === 'approved' ? 'text-green-500' : item.status === 'rejected' ? 'text-red-500' : 'text-yellow-500';
+                    const date = item.requestedAt ? item.requestedAt.toDate().toLocaleDateString() : 'N/A';
+                    let detailsHtml = typeof item.accountDetails === 'object' ? Object.entries(item.accountDetails).map(([key, value]) => value ? `<div class="grid grid-cols-3 gap-2"><strong class="col-span-1 text-gray-500 text-right">${key}:</strong><span class="col-span-2 text-gray-800 font-mono break-all">${value}</span></div>` : '').join('') : `<p class="text-xs text-gray-500 whitespace-pre-wrap font-mono">${item.accountDetails}</p>`;
+                    historyList.innerHTML += `<div class="card-bg p-3 rounded-lg"><div class="flex items-center justify-between"><div><p class="font-semibold">${item.accountType}</p><p class="text-xs text-gray-500">${date} - <span class="font-bold">৳${item.askingPrice.toFixed(2)}</span></p></div><p class="font-bold ${statusColor} capitalize">${item.status}</p></div><div class="mt-2 pt-2 border-t border-gray-200 space-y-1 text-sm">${detailsHtml}</div></div>`;
+                });
+            } catch (error) { historyList.innerHTML = '<p class="text-red-500 text-center">Could not load sell history.</p>'; }
+        }
+        
+        async function loadUpdates() {
+            const updatesContainer = document.getElementById('updates-content');
+            updatesContainer.innerHTML = '<p class="text-center text-gray-500">Loading updates...</p>';
+            try {
+                const q = query(collection(db, "updates"), orderBy("createdAt", "desc"), limit(1));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) return updatesContainer.innerHTML = `<div class="card-bg p-6 rounded-2xl text-center"><h3 class="font-bold text-xl">No new updates right now!</h3><p class="text-gray-500 mt-2">Check back later.</p></div>`;
+                
+                const updateDoc = snapshot.docs[0];
+                const updateData = updateDoc.data();
+                const updateId = updateDoc.id;
+                const userInteractionDoc = await getDoc(doc(db, "updates", updateId, "userInteractions", currentUser.uid));
+                const userVote = userInteractionDoc.exists() ? userInteractionDoc.data().vote : null;
+                
+                const isLiked = userVote === 'liked';
+                const isDisliked = userVote === 'disliked';
+                let linkButtonHtml = updateData.linkUrl ? `<a href="${updateData.linkUrl}" target="_blank" class="btn-gradient px-4 py-2 rounded-lg text-sm flex-1 text-center">Learn More</a>` : '';
+                
+                updatesContainer.innerHTML = `<div class="card-bg rounded-2xl overflow-hidden shadow-lg flex flex-col"><img src="${updateData.imageUrl}" class="w-full aspect-video object-cover" alt="Update Banner"><div class="p-5 space-y-3 flex flex-col flex-grow"><h3 class="text-xl font-bold">${updateData.title}</h3><p class="text-gray-600 text-sm whitespace-pre-wrap flex-grow">${updateData.content || ''}</p><div class="flex items-center justify-between gap-4 pt-3 mt-auto"><div class="flex items-center gap-4"><div class="flex items-center space-x-2"><button id="like-btn" class="like-dislike-btn p-2 rounded-full transition-colors ${isLiked ? 'text-blue-600' : 'text-gray-500'}" ${isLiked || isDisliked ? 'disabled' : ''}><i data-lucide="thumbs-up" class="w-5 h-5"></i></button><span id="like-count" class="font-semibold text-sm">${updateData.likes || 0}</span></div><div class="flex items-center space-x-2"><button id="dislike-btn" class="like-dislike-btn p-2 rounded-full transition-colors ${isDisliked ? 'text-red-600' : 'text-gray-500'}" ${isLiked || isDisliked ? 'disabled' : ''}><i data-lucide="thumbs-down" class="w-5 h-5"></i></button><span id="dislike-count" class="font-semibold text-sm">${updateData.dislikes || 0}</span></div></div>${linkButtonHtml}</div></div></div>`;
+                lucide.createIcons();
+                document.getElementById('like-btn').onclick = () => handleVote('like', updateId);
+                document.getElementById('dislike-btn').onclick = () => handleVote('dislike', updateId);
+            } catch(e) { 
+                updatesContainer.innerHTML = `<p class="text-center text-red-500">Failed to load updates.</p>`; 
+            }
+        }
+
+        async function handleVote(voteType, updateId) {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন ভোট দেওয়ার জন্য।");
+                checkActivation(); 
+                return;
+            }
+            loader.style.display = 'flex';
+            const updateRef = doc(db, "updates", updateId);
+            const userInteractionRef = doc(db, "updates", updateId, "userInteractions", currentUser.uid);
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const userInteractionDoc = await transaction.get(userInteractionRef);
+                    if (userInteractionDoc.exists()) throw new Error("You have already cast your vote.");
+                    
+                    const updateDoc = await transaction.get(updateRef);
+                    if (!updateDoc.exists()) throw new Error("Update not found.");
+                    
+                    const fieldToUpdate = voteType === 'like' ? 'likes' : 'dislikes';
+                    transaction.update(updateRef, { [fieldToUpdate]: increment(1) });
+                    transaction.set(userInteractionRef, { vote: voteType, votedAt: serverTimestamp() });
+                });
+                showAlert("Your vote has been submitted successfully!");
+                loadUpdates();
+            } catch (e) {
+                showAlert(e.message || "Failed to submit your vote.");
+            } 
+            finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        function populateAdminMailTypes() {
+            const selectEl = document.getElementById('mail-type-select');
+            selectEl.innerHTML = '<option value="">Select mail type...</option>';
+            (appConfig.mails || []).forEach(mail => {
+                selectEl.innerHTML += `<option value="${mail.stockKey}">${mail.type}</option>`;
+            });
+        }
+
+        async function handleAddMails() {
+            const stockKey = document.getElementById('mail-type-select').value;
+            const mailDataRaw = document.getElementById('mail-data-textarea').value;
+            if (!stockKey || !mailDataRaw.trim()) return showAlert("Please select a mail type and provide mail data.");
+            
+            const lines = mailDataRaw.trim().split('\n').filter(line => line.trim() !== '');
+            if (lines.length === 0) return showAlert("No valid mail data found.");
+            
+            loader.style.display = 'flex';
+            try {
+                const batch = writeBatch(db);
+                let addedCount = 0;
+                lines.forEach(line => {
+                    const parts = line.trim().split('|');
+                    if (parts.length === 4) {
+                        const mailDocRef = doc(collection(db, stockKey));
+                        batch.set(mailDocRef, { 
+                            email: parts[0], password: parts[1], refresh_token: parts[2], client_id: parts[3], 
+                            isSold: false, createdAt: serverTimestamp() 
+                        });
+                        addedCount++;
+                    }
+                });
+                if (addedCount > 0) {
+                    await batch.commit();
+                    showAlert(`Successfully added ${addedCount} new mails to the stock.`);
+                    document.getElementById('mail-data-textarea').value = '';
+                } else showAlert("No valid mails were found to add. Ensure the format is correct.");
+            } catch (error) { 
+                showAlert("An error occurred while adding mails."); 
+            } finally { 
+                loader.style.display = 'none'; 
+            }
+        }
+
+        function showAlert(message) {
+            document.getElementById('alert-message').innerText = message;
+            document.getElementById('custom-alert').classList.remove('hidden');
+            document.getElementById('alert-ok-btn').onclick = () => document.getElementById('custom-alert').classList.add('hidden');
+        }
+        
+        window.copyToClipboard = function(text, element) {
+            navigator.clipboard.writeText(text.trim()).then(() => {
+                if(element) {
+                    const originalContent = element.innerHTML;
+                    element.innerHTML = `<i data-lucide="check" class="w-5 h-5 text-green-500"></i>`;
+                    lucide.createIcons();
+                    setTimeout(() => { element.innerHTML = originalContent; lucide.createIcons(); }, 1500);
+                } else showAlert('কপি করা হয়েছে!');
+            });
+        }
+
+        function setupBanner() {
+            const slides = document.querySelectorAll('.slide');
+            const slideContainer = document.getElementById('slides');
+            const dotsContainer = document.getElementById('dots');
+            if (slides.length <= 1) return;
+            let index = 0;
+            dotsContainer.innerHTML = Array.from(slides).map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}" data-index="${i}"></span>`).join('');
+            const dots = dotsContainer.querySelectorAll('.dot');
+            function showSlide(i) {
+                index = i;
+                slideContainer.style.transform = `translateX(${-i * 100}%)`;
+                dots.forEach(d => d.classList.remove('active'));
+                dots[i].classList.add('active');
+            }
+            dotsContainer.addEventListener('click', e => { if(e.target.matches('.dot')) showSlide(parseInt(e.target.dataset.index)); });
+            setInterval(() => showSlide((index + 1) % slides.length), 5000);
+        }
+        
+        async function loadFeaturesPage() {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন এই ফিচারগুলো ব্যবহার করার জন্য।");
+                checkActivation();
+                return;
+            }
+            loader.style.display = 'flex';
+            try {
+                const depositQuery = query(collection(db, "deposits"), where("userId", "==", currentUser.uid), where("status", "==", "approved"));
+                const depositSnapshot = await getDocs(depositQuery);
+                const totalDeposit = depositSnapshot.docs.reduce((sum, doc) => sum + doc.data().amount, 0);
+                document.getElementById('total-deposit-display').textContent = `৳${totalDeposit.toFixed(2)}`;
+
+                const incomeQuery = query(collection(db, "sell_requests"), where("userId", "==", currentUser.uid), where("status", "==", "approved"));
+                const incomeSnapshot = await getDocs(incomeQuery);
+                const totalIncome = incomeSnapshot.docs.reduce((sum, doc) => sum + doc.data().askingPrice, 0);
+                document.getElementById('total-income-display').textContent = `৳${totalIncome.toFixed(2)}`;
+
+                const receivedQuery = query(collection(db, "transfers"), where("toId", "==", currentUser.uid));
+                const receivedSnapshot = await getDocs(receivedQuery);
+                const totalReceive = receivedSnapshot.docs.reduce((sum, doc) => sum + doc.data().amount, 0);
+                document.getElementById('total-receive-display').textContent = `৳${totalReceive.toFixed(2)}`;
+
+                const withdrawQuery = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid), where("status", "==", "approved"));
+                const withdrawSnapshot = await getDocs(withdrawQuery);
+                const totalWithdraw = withdrawSnapshot.docs.reduce((sum, doc) => sum + doc.data().amount, 0);
+                document.getElementById('total-withdraw-display').textContent = `৳${totalWithdraw.toFixed(2)}`;
+
+                await loadTransferHistory();
+            } catch (error) { console.error("Error loading features page data:", error); showAlert("Could not load page data."); } 
+            finally { loader.style.display = 'none'; }
+        }
+
+        async function loadTransferHistory() {
+            const historyList = document.getElementById('transfer-history-list');
+            historyList.innerHTML = '<p class="text-gray-500 text-center">Loading history...</p>';
+            const sentQuery = query(collection(db, "transfers"), where("fromId", "==", currentUser.uid), orderBy("timestamp", "desc"));
+            const receivedQuery = query(collection(db, "transfers"), where("toId", "==", currentUser.uid), orderBy("timestamp", "desc"));
+            const [sentSnapshot, receivedSnapshot] = await Promise.all([getDocs(sentQuery), getDocs(receivedQuery)]);
+            const transactions = [];
+            sentSnapshot.forEach(doc => transactions.push({ id: doc.id, ...doc.data() }));
+            receivedSnapshot.forEach(doc => transactions.push({ id: doc.id, ...doc.data() }));
+            transactions.sort((a, b) => b.timestamp.toMillis() - a.timestamp.toMillis());
+            if (transactions.length === 0) {
+                historyList.innerHTML = '<p class="text-gray-500 text-center">No transfer history found.</p>';
+                return;
+            }
+            historyList.innerHTML = transactions.map(item => {
+                const isSent = item.fromId === currentUser.uid;
+                const date = item.timestamp.toDate().toLocaleString('en-GB');
+                const sign = isSent ? '-' : '+';
+                const color = isSent ? 'text-red-500' : 'text-green-500';
+                const actionText = isSent ? `Sent to ${item.toName}` : `Received from ${item.fromName}`;
+                return `<div class="card-bg p-3 rounded-lg flex items-center justify-between"><div><p class="font-semibold">${actionText}</p><p class="text-xs text-gray-500">${date}</p></div><p class="font-bold text-lg ${color}">${sign}৳${item.amount.toFixed(2)}</p></div>`;
+            }).join('');
+        }
+
+        function handleReceive() {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন ব্যালেন্স রিসিভ করার জন্য।");
+                checkActivation(); 
+                return;
+            }
+            const message = `আপনার রিসিভ আইডি:\n\n${currentUser.uid}\n\nএই আইডি ব্যবহার করে অন্য ব্যবহারকারীর থেকে ব্যালেন্স রিসিভ করতে পারবেন।`;
+            copyToClipboard(currentUser.uid, null);
+            showAlert(message);
+        }
+
+        async function handleSend() {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন ব্যালেন্স পাঠানোর জন্য।");
+                checkActivation(); 
+                return;
+            }
+            const recipientId = prompt("যাকে ব্যালেন্স পাঠাবেন তার User ID দিন:");
+            if (!recipientId || recipientId.trim() === '') return;
+            if (recipientId.trim() === currentUser.uid) return showAlert("আপনি নিজের একাউন্টে ব্যালেন্স পাঠাতে পারবেন না।");
+
+            const amountStr = prompt("কত টাকা পাঠাতে চান?");
+            if (!amountStr || isNaN(parseFloat(amountStr))) return showAlert("অনুগ্রহ করে সঠিক পরিমাণ লিখুন।");
+            const amount = parseFloat(amountStr);
+            if (amount <= 0) return showAlert("পাঠানোর পরিমাণ অবশ্যই শূন্যের বেশি হতে হবে।");
+            
+            const sendFeeRate = 0.05; // 5% fee
+            const feeAmount = amount * sendFeeRate;
+            const totalDeductionFromSender = amount + feeAmount; // Sender pays amount + fee
+
+            if (totalDeductionFromSender > userData.balance) return showAlert("আপনার অ্যাকাউন্টে পর্যাপ্ত ব্যালেন্স নেই।");
+
+            if (!confirm(`আপনি ৳${amount.toFixed(2)} টাকা পাঠাতে চাচ্ছেন।\nচার্জ (৫%): ৳${feeAmount.toFixed(2)}\nআপনার অ্যাকাউন্ট থেকে মোট কাটা হবে: ৳${totalDeductionFromSender.toFixed(2)}\nআপনি কি নিশ্চিত?`)) return;
+
+            loader.style.display = 'flex';
+            const senderRef = doc(db, "users", currentUser.uid);
+            const recipientRef = doc(db, "users", recipientId.trim());
+
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const senderDoc = await transaction.get(senderRef);
+                    const recipientDoc = await transaction.get(recipientRef);
+                    
+                    if (!senderDoc.exists() || senderDoc.data().balance < totalDeductionFromSender) throw "আপনার পর্যাপ্ত ব্যালেন্স নেই।";
+                    if (!recipientDoc.exists()) throw "প্রাপক আইডি (Recipient ID) খুঁজে পাওয়া যায়নি।";
+                    
+                    transaction.update(senderRef, { balance: increment(-totalDeductionFromSender) });
+                    transaction.update(recipientRef, { balance: increment(amount) }); // Recipient gets the full amount
+
+                    const transferLogRef = doc(collection(db, "transfers"));
+                    transaction.set(transferLogRef, {
+                        fromId: currentUser.uid, fromName: userData.name, toId: recipientId.trim(),
+                        toName: recipientDoc.data().name, amount: amount, fee: feeAmount, timestamp: serverTimestamp()
+                    });
+                });
+                
+                userData.balance -= totalDeductionFromSender;
+                updateUI();
+                showAlert(`সফলভাবে ৳${amount.toFixed(2)} পাঠানো হয়েছে।\nচার্জ বাবদ ৳${feeAmount.toFixed(2)} কাটা হয়েছে।`);
+                loadFeaturesPage();
+
+            } catch (error) {
+                console.error("Transfer failed: ", error);
+                showAlert(typeof error === 'string' ? error : "ব্যালেন্স পাঠাতে সমস্যা হয়েছে।");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+        
+        function getTaskIcon(task) {
+            if (task.appLogoUrl) {
+                return { type: 'image', src: task.appLogoUrl, icon: 'image', color: '' };
+            }
+            const lowerTitle = task.title.toLowerCase();
+            if (lowerTitle.includes('youtube')) return { type: 'icon', icon: 'youtube', color: 'text-red-500' };
+            if (lowerTitle.includes('tiktok')) return { type: 'icon', icon: 'music', color: 'text-black' }; 
+            if (lowerTitle.includes('facebook')) return { type: 'icon', icon: 'facebook', color: 'text-blue-500' };
+            if (lowerTitle.includes('instagram')) return { type: 'icon', icon: 'instagram', color: 'text-pink-500' };
+            if (lowerTitle.includes('telegram')) return { type: 'icon', icon: 'send', color: 'text-sky-400' };
+            if (lowerTitle.includes('app') || lowerTitle.includes('download')) return { type: 'icon', icon: 'download', color: 'text-green-400' };
+            return { type: 'icon', icon: 'list-checks', color: 'text-gray-400' };
+        }
+
+        async function ldTasks() {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন টাস্ক দেখার জন্য।");
+                checkActivation();
+                return;
+            }
+            const taskList = document.getElementById("task-list");
+            taskList.innerHTML = '<p class="text-gray-400 text-center">Loading tasks...</p>';
+            try {
+                const subQ = query(collection(db, "taskSubmissions"), where("userId", "==", currentUser.uid));
+                const tasksQ = query(collection(db, "tasks"), where("isActive", "==", true), orderBy("createdAt", "desc"));
+                const [subSnap, tasksSnap] = await Promise.all([getDocs(subQ), getDocs(tasksQ)]);
+                const usrSubs = {}; subSnap.forEach(doc => usrSubs[doc.data().taskId] = doc.data());
+                
+                const allApprovedTasksQuery = query(collection(db, "taskSubmissions"), where("status", "==", "approved"));
+                const allApprovedTasksSnapshot = await getDocs(allApprovedTasksQuery);
+                document.getElementById('total-tasks-approved-display').textContent = allApprovedTasksSnapshot.size;
+
+                if (tasksSnap.empty) { taskList.innerHTML = '<p class="text-gray-400 text-center">New tasks coming soon.</p>'; return; }
+                
+                taskList.innerHTML = '';
+                for (const docSnap of tasksSnap.docs) { 
+                    const task = { id: docSnap.id, ...docSnap.data() };
+                    const submission = usrSubs[task.id];
+                    const taskDiv = document.createElement("div");
+                    taskDiv.className = "card-bg p-4 rounded-xl space-y-3";
+                    
+                    const { type: iconType, icon: iconName, src: imgSrc, color } = getTaskIcon(task);
+
+                    const completionsQuery = query(collection(db, "taskSubmissions"), where("taskId", "==", task.id), where("status", "==", "approved"));
+                    const completionsSnap = await getDocs(completionsQuery);
+                    const completionCount = completionsSnap.size;
+                    const displayCount = (task.baseCompletions || 53) + completionCount;
+
+                    let iconHtml = iconType === 'image' && imgSrc 
+                        ? `<img src="${imgSrc}" class="w-8 h-8 rounded-full object-cover" alt="App Logo">`
+                        : `<i data-lucide="${iconName}" class="w-8 h-8 ${color}"></i>`;
+
+                    let headerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-gray-100 p-3 rounded-full flex items-center justify-center">${iconHtml}</div>
+                                <div>
+                                    <h3 class="text-lg font-bold">${task.title}</h3>
+                                    <p class="text-sm text-gray-400">Reward: <span class="font-semibold text-[#0d6efd]">৳${task.reward || 0}</span></p>
+                                </div>
+                            </div>
+                             <div class="text-right">
+                                <button class="btn-outline-accent px-3 py-1 rounded-full text-sm" onclick="toggleVideoTaskDetails('${task.id}')">Details</button>
+                                <div class="mt-2">
+                                     <span class="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">TOTAL ✅ ${displayCount}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    let contentHTML = `<div id="task-details-${task.id}" class="hidden mt-2 p-3 bg-gray-50 rounded-lg border">
+                        <p class="text-sm text-gray-600 whitespace-pre-wrap">${task.description || 'Watch the video and find the code.'}</p>
+                    </div>`;
+
+                    if (submission) {
+                        const statusColor = submission.status === 'approved' ? 'bg-green-100 text-green-700' : submission.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-yellow-100 text-yellow-700';
+                        contentHTML += `<div class="text-center p-2 rounded-lg ${statusColor} flex items-center justify-center gap-2 mt-3"><i data-lucide="${submission.status === 'approved' ? 'check-circle' : 'loader'}" class="w-5 h-5"></i><p class="font-bold capitalize">${submission.status}</p></div>`;
+                    } else {
+                        const startButtonDisabled = userData && !userData.isActivated ? 'disabled' : '';
+                        const startButtonClass = userData && !userData.isActivated ? 'btn-disabled' : 'btn-gradient';
+
+                        contentHTML += `<div id="task-interactive-area-${task.id}" class="mt-3">
+                            <div id="task-timer-area-${task.id}" class="hidden text-center text-gray-600 font-semibold p-2"></div>
+                            <div id="task-input-area-${task.id}" class="hidden space-y-2">
+                                <input type="text" id="code-${task.id}" placeholder="Enter video code here" class="w-full p-2 rounded-lg input-field"/>
+                                <button class="w-full p-2 rounded-lg btn-outline-accent" onclick="subTask('${task.id}', '${task.code}', ${task.reward})">Submit Code</button>
+                            </div>
+                            <button id="start-btn-${task.id}" class="w-full p-2 rounded-lg ${startButtonClass}" ${startButtonDisabled} onclick="startTaskTimer('${task.id}', ${task.duration || 100}, '${task.videoUrl}')">Start Task</button>
+                        </div>`;
+                    }
+                    
+                    taskDiv.innerHTML = headerHTML + contentHTML;
+                    taskList.appendChild(taskDiv);
+                };
+                lucide.createIcons();
+            } catch (error) { console.error("Error ldTasks: ", error); taskList.innerHTML = '<p class="text-red-400 text-center">Failed to load tasks.</p>'; }
+        }
+        window.ldTasks = ldTasks;
+
+        window.toggleVideoTaskDetails = function(taskId) {
+            document.getElementById(`task-details-${taskId}`).classList.toggle('hidden');
+        }
+
+        window.subTask = async function(taskId, correctCode, reward) {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন টাস্ক সাবমিট করার জন্য।");
+                checkActivation(); 
+                return;
+            }
+            const inputCode = document.getElementById(`code-${taskId}`).value.trim();
+            if (!inputCode) return showAlert("❌ Please enter the code.");
+            if (inputCode.toUpperCase() !== correctCode.toUpperCase()) return showAlert("❌ Incorrect code!");
+            loader.style.display = 'flex';
+            try {
+                await addDoc(collection(db, "taskSubmissions"), { userId: currentUser.uid, userName: userData.name, taskId: taskId, reward: parseFloat(reward), submittedCode: inputCode, status: "pending", submittedAt: serverTimestamp() });
+                showAlert("✅ Task submitted for review."); 
+                ldTasks();
+            } catch (error) { console.error("Error subTask:", error); showAlert("Submission failed."); } finally { loader.style.display = 'none'; }
+        }
+
+        window.startTaskTimer = function(taskId, duration, videoUrl) {
+            if (!userData.isActivated) {
+                showAlert("আপনার অ্যাকাউন্ট অ্যাক্টিভ করা প্রয়োজন টাস্ক শুরু করার জন্য।");
+                checkActivation(); 
+                return;
+            }
+            if (videoUrl && videoUrl !== 'undefined') window.open(videoUrl, '_blank');
+            const startBtn = document.getElementById(`start-btn-${taskId}`);
+            const timerArea = document.getElementById(`task-timer-area-${taskId}`);
+            const inputArea = document.getElementById(`task-input-area-${taskId}`);
+            
+            startBtn.classList.add('hidden');
+            timerArea.classList.remove('hidden');
+            
+            let timeLeft = duration;
+            timerArea.innerHTML = `<div class="flex items-center justify-center gap-2"><i data-lucide="timer" class="w-5 h-5 animate-spin"></i><span>Please wait ${timeLeft} seconds...</span></div>`;
+            lucide.createIcons();
+            
+            const timerInt = setInterval(() => {
+                timeLeft--;
+                timerArea.querySelector('span').textContent = `Please wait ${timeLeft} seconds...`;
+                if (timeLeft <= 0) { 
+                    clearInterval(timerInt); 
+                    timerArea.classList.add('hidden');
+                    inputArea.classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+    </script>
+</body>
+</html>
