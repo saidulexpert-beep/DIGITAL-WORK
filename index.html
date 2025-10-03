@@ -238,7 +238,7 @@
         <header class="header flex items-center justify-between p-4 sticky top-0 z-10">
             <div class="flex items-center space-x-2">
                 <h1 class="text-xl font-bold text-accent-gradient">DIGITAL WORK</h1>
-                <button id="header-withdraw-btn" class="btn-gradient px-3 py-1 rounded-full text-sm font-bold">উইথড্র করুন</button>
+                <button id="header-withdraw-btn" class="btn-gradient px-3 py-1 rounded-full text-sm font-bold">PAYMENT</button>
             </div>
             <div id="header-balance-display" class="font-bold text-[#0d6efd]">৳0.00</div>
         </header>
@@ -247,9 +247,9 @@
             <div id="home-page" class="p-4 space-y-6 sub-page">
                 <div class="banner-wrapper">
                     <div class="banner-inner" id="slides">
-                        <div class="slide active"><a href="https://t.me/EXPERTearn_team" target="_blank"><img src="https://i.postimg.cc/zBp8rCX9/Yellow-Orange-Modern-Marketing-Courses-You-Tube-Thumbnail-20250910-185659-0000.png" alt="Slide 1"></a><div class="caption">কম দামে MAIL কিনুন</div></div>
-                        <div class="slide"><a href="https://me/EXPERTearn_team" target="_blank"><img src="https://i.postimg.cc/W1syFD8p/Grey-Blue-Illustration-Refer-a-Friend-Instagram-Post-1080-x-720-px-20250917-223749-0000.png" alt="Slide 2"></a><div class="caption">বেশি বেশি রেফার করুন</div></div>
-                        <div class="slide"><a href="https://t.me/EXPERTearn_team" target="_blank"><img src="https://i.postimg.cc/52HsFwvV/Black-and-Orange-Money-You-Tube-Thumbnail-20250917-224706-0000.png" alt="Slide 3"></a><div class="caption">TASKS থেকে ইনকাম করুন</div></div>
+                        <div class="slide active"><a href="http://t.me/DIGITAL_0WORKBOT/payment" target="_blank"><img src="https://i.postimg.cc/mkpQJG7f/IMG-20251003-182618-383.jpg" alt="Slide 1"></a><div class="caption">কম দামে MAIL কিনুন</div></div>
+                        <div class="slide"><a href="https://t.me/income_by_digital_work_job" target="_blank"><img src="https://i.postimg.cc/LXXkTXZ0/Grey-Blue-Illustration-Refer-a-Friend-Instagram-Post-1080-x-720-px-20250917-223749-0000.png" alt="Slide 2"></a><div class="caption">বেশি বেশি রেফার করুন</div></div>
+                        <div class="slide"><a href="https://wa.me/8801799085951" target="_blank"><img src="https://i.postimg.cc/DwCykyMt/Black-and-Orange-Money-You-Tube-Thumbnail-20250917-224706-0000.png" alt="Slide 4"></a><div class="caption">TASKS থেকে ইনকাম করুন</div></div>                      
                     </div>
                     <div class="dots" id="dots"></div>
                 </div>
@@ -344,7 +344,7 @@
         </div>
     </div>
 
-    <a href="https://t.me/DIGITAL_WORK_JOBbot/PAYMENT?start=IDLOCZ" target="_blank" class="block w-full p-3 rounded-lg btn-gradient font-bold text-lg text-center">
+    <a href="http://t.me/DIGITAL_0WORKBOT/payment" target="_blank" class="block w-full p-3 rounded-lg btn-gradient font-bold text-lg text-center">
         Withdraw now
     </a>
     <div class="mt-6">
@@ -473,19 +473,19 @@
             <div id="features-page" class="p-4 space-y-8 sub-page">
                 <div class="grid grid-cols-2 gap-4 text-center">
                     <div class="card-bg p-4 rounded-xl">
-                        <p class="text-sm text-gray-500 mb-1">TOTAL ইনকাম</p>
+                        <p class="text-sm text-gray-500 mb-1">TOTAL INCOME</p>
                         <p id="total-income-display" class="text-2xl font-bold text-green-500">৳0.00</p>
                     </div>
                     <div class="card-bg p-4 rounded-xl">
-                        <p class="text-sm text-gray-500 mb-1">TOTAL প্রত্যাহার</p>
+                        <p class="text-sm text-gray-500 mb-1">ALL WITHDRAW</p>
                         <p id="total-withdraw-display" class="text-2xl font-bold text-red-500">৳0.00</p>
                     </div>
                     <div class="card-bg p-4 rounded-xl">
-                        <p class="text-sm text-gray-500 mb-1">TOTAL ডিপোজিট</p>
+                        <p class="text-sm text-gray-500 mb-1">TOTAL DEPOSIT</p>
                         <p id="total-deposit-display" class="text-2xl font-bold text-sky-500">৳0.00</p>
                     </div>
                      <div class="card-bg p-4 rounded-xl">
-                        <p class="text-sm text-gray-500 mb-1">TOTAL Receive</p>
+                        <p class="text-sm text-gray-500 mb-1">TOTAL RECEIVE</p>
                         <p id="total-receive-display" class="text-2xl font-bold text-yellow-500">৳0.00</p>
                     </div>
                 </div>
@@ -1335,7 +1335,7 @@
                 const existingSellSnapshot = await getDocs(existingSellQuery);
 
                 if (!existingSellSnapshot.empty) {
-                    showAlert(`আপনি ইতিমধ্যেই এই "${itemConfig.type}" অ্যাকাউন্ট বিক্রির জন্য জমা দিয়েছেন`);
+                    showAlert(`আপনি ইতিমধ্যেই এই "${itemConfig.type}" অ্যাকাউন্ট বিক্রির জন্য জমা দিয়েছেন অথবা এটি অনুমোদিত হয়েছে।`);
                     loader.style.display = 'none';
                     return;
                 }
@@ -1353,7 +1353,7 @@
             try {
                 const q = query(collection(db, "sell_requests"), where("userId", "==", currentUser.uid), orderBy("requestedAt", "desc"));
                 const snapshot = await getDocs(q);
-                if (snapshot.empty) return historyList.innerHTML = '<p class="text-gray-500 text-center">আপনি এখনো কোনো একাউন্ট সেল দেননি</p>';
+                if (snapshot.empty) return historyList.innerHTML = '<p class="text-gray-500 text-center">You have not submitted any accounts for sale.</p>';
                 historyList.innerHTML = '';
                 snapshot.forEach(doc => {
                     const item = doc.data();
